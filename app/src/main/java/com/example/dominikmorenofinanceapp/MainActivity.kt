@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,19 +45,21 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier) {
+    val cartIconUrl = "https://cdn-icons-png.flaticon.com/512/1170/1170678.png"
+
     val transactions = listOf(
-        Transaction(1, "Supermarket", "Groceries", 45.99, "10:30 AM", "https://cdn-icons-png.flaticon.com/512/3724/3724720.png"),
-        Transaction(2, "Gas Station", "Fuel", -30.50, "12:15 PM", "https://cdn-icons-png.flaticon.com/512/3448/3448636.png"),
-        Transaction(3, "Coffee Shop", "Food & Drinks", 5.75, "08:00 AM", "https://cdn-icons-png.flaticon.com/512/3061/3061992.png"),
-        Transaction(4, "Electronics Store", "Electronics", 120.00, "03:45 PM", "https://cdn-icons-png.flaticon.com/512/3659/3659899.png"),
-        Transaction(5, "Bookstore", "Books", 25.99, "02:00 PM", "https://cdn-icons-png.flaticon.com/512/330/330731.png"),
-        Transaction(6, "Restaurant", "Dining", 60.00, "07:30 PM", "https://cdn-icons-png.flaticon.com/512/1046/1046788.png"),
-        Transaction(7, "Gym Membership", "Health", -50.00, "09:00 AM", "https://cdn-icons-png.flaticon.com/512/2964/2964514.png"),
-        Transaction(8, "Pharmacy", "Groceries", 15.20, "11:00 AM", "https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
-        Transaction(9, "Netflix", "Entertainment", -12.99, "01:00 AM", "https://cdn-icons-png.flaticon.com/512/732/732228.png"),
-        Transaction(10, "Amazon", "Electronics", 85.00, "04:30 PM", "https://cdn-icons-png.flaticon.com/512/5968/5968202.png"),
-        Transaction(11, "Bakery", "Food & Drinks", 12.50, "07:00 AM", "https://cdn-icons-png.flaticon.com/512/3081/3081913.png"),
-        Transaction(12, "Bus Ticket", "Travel", -2.50, "06:00 PM", "https://cdn-icons-png.flaticon.com/512/2830/2830312.png")
+        Transaction(1, "Supermarket", "Groceries", 45.99, "10:30 AM", cartIconUrl),
+        Transaction(2, "Gas Station", "Fuel", -30.50, "12:15 PM", cartIconUrl),
+        Transaction(3, "Coffee Shop", "Food & Drinks", 5.75, "08:00 AM", cartIconUrl),
+        Transaction(4, "Electronics Store", "Electronics", 120.00, "03:45 PM", cartIconUrl),
+        Transaction(5, "Bookstore", "Books", 25.99, "02:00 PM", cartIconUrl),
+        Transaction(6, "Restaurant", "Dining", 60.00, "07:30 PM", cartIconUrl),
+        Transaction(7, "Gym Membership", "Health", -50.00, "09:00 AM", cartIconUrl),
+        Transaction(8, "Pharmacy", "Groceries", 15.20, "11:00 AM", cartIconUrl),
+        Transaction(9, "Netflix", "Entertainment", -12.99, "01:00 AM", cartIconUrl),
+        Transaction(10, "Amazon", "Electronics", 85.00, "04:30 PM", cartIconUrl),
+        Transaction(11, "Bakery", "Food & Drinks", 12.50, "07:00 AM", cartIconUrl),
+        Transaction(12, "Bus Ticket", "Travel", -2.50, "06:00 PM", cartIconUrl)
     )
     Column(modifier = modifier
         .fillMaxSize()
@@ -87,6 +90,14 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(bottom = 16.dp)
+        ) {
+            items(transactions) { transaction ->
+                TransactionItem(transaction)
+            }
+        }
     }
 }
 
@@ -206,6 +217,60 @@ fun ColumnScope.SmallSummaryCard(title: String, amount: String, color: Color) {
         ) {
             Text(title, color = TextGray, fontSize = 14.sp)
             Text(amount, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.Black)
+        }
+    }
+}
+
+
+@Composable
+fun TransactionItem(transaction: Transaction) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(Color.Black),
+            contentAlignment = Alignment.Center
+        ) {
+            AsyncImage(
+                model = transaction.iconUrl,
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                contentScale = ContentScale.Fit,
+                colorFilter = ColorFilter.tint(Color.White)
+            )
+        }
+        Spacer(modifier = Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = transaction.name,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+                color = Color.Black
+            )
+            Text(
+                text = transaction.category,
+                color = TextGray,
+                fontSize = 14.sp
+            )
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = "$${transaction.amount}",
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+                color = Color.Black
+            )
+            Text(
+                text = transaction.time,
+                color = TextGray,
+                fontSize = 12.sp
+            )
         }
     }
 }
