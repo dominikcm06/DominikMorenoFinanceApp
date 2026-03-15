@@ -8,6 +8,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
@@ -40,6 +44,20 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier) {
+    val transactions = listOf(
+        Transaction(1, "Supermarket", "Groceries", 45.99, "10:30 AM", "https://cdn-icons-png.flaticon.com/512/3724/3724720.png"),
+        Transaction(2, "Gas Station", "Fuel", -30.50, "12:15 PM", "https://cdn-icons-png.flaticon.com/512/3448/3448636.png"),
+        Transaction(3, "Coffee Shop", "Food & Drinks", 5.75, "08:00 AM", "https://cdn-icons-png.flaticon.com/512/3061/3061992.png"),
+        Transaction(4, "Electronics Store", "Electronics", 120.00, "03:45 PM", "https://cdn-icons-png.flaticon.com/512/3659/3659899.png"),
+        Transaction(5, "Bookstore", "Books", 25.99, "02:00 PM", "https://cdn-icons-png.flaticon.com/512/330/330731.png"),
+        Transaction(6, "Restaurant", "Dining", 60.00, "07:30 PM", "https://cdn-icons-png.flaticon.com/512/1046/1046788.png"),
+        Transaction(7, "Gym Membership", "Health", -50.00, "09:00 AM", "https://cdn-icons-png.flaticon.com/512/2964/2964514.png"),
+        Transaction(8, "Pharmacy", "Groceries", 15.20, "11:00 AM", "https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+        Transaction(9, "Netflix", "Entertainment", -12.99, "01:00 AM", "https://cdn-icons-png.flaticon.com/512/732/732228.png"),
+        Transaction(10, "Amazon", "Electronics", 85.00, "04:30 PM", "https://cdn-icons-png.flaticon.com/512/5968/5968202.png"),
+        Transaction(11, "Bakery", "Food & Drinks", 12.50, "07:00 AM", "https://cdn-icons-png.flaticon.com/512/3081/3081913.png"),
+        Transaction(12, "Bus Ticket", "Travel", -2.50, "06:00 PM", "https://cdn-icons-png.flaticon.com/512/2830/2830312.png")
+    )
     Column(modifier = modifier
         .fillMaxSize()
         .background(Color.White)
@@ -47,6 +65,28 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         HomeHeader(name = "Dominik")
         Spacer(modifier = Modifier.height(8.dp))
         SummarySection()
+
+        Spacer(modifier = Modifier.height(24.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Transactions",
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = Color.Black
+            )
+            Text(
+                text = "See All",
+                color = TextGray,
+                fontSize = 14.sp
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
